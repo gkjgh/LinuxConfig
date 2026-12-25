@@ -1,0 +1,9 @@
+#!/bin/sh
+
+cd ${HOME}
+rm -f .Xresources .bash_profile .bashrc .zprofile .zshrc
+ln -s /home/Shared/.Xresources .Xresources
+ln -s /home/Shared/.bash_profile .bash_profile
+ln -s /home/Shared/.bashrc .bashrc
+ln -s /home/Shared/.zprofile .zprofile
+ln -s /home/Shared/.zshrc .zshrc

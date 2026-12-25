@@ -1,0 +1,89 @@
+! terminal color set
+*background: black
+*foreground: white
+*colorBD:    gold
+*colorUL:    turquoise
+*color4:     dodgerBlue
+*color12:    deepSkyBlue
+
+!----------------------------------------------------------------------
+
+! color set
+URxvt.depth:      32
+URxvt.background: [85]black
+
+! scroll set
+URxvt.scrollBar:          true
+URxvt.scrollBar_right:    true
+URxvt.scrollBar_floating: false
+URxvt*scrollTtyOutput:    false
+URxvt*scrollTtyKeypress:  true
+URxvt*scrollWithBuffer:   true
+URxvt.scrollstyle:        plain
+URxvt.saveLines:          512
+
+! font set
+URxvt.font:           xft:Inconsolata:Regular:size=16:antialias=true
+URxvt.boldFont:       xft:Inconsolata:Bold:size=16:antialias=true
+URxvt.italicFont:     xft:Inconsolata:Italic:size=16:antialias=true
+URxvt.boldItalicFont: xft:Inconsolata:Bold Italic:size=16:antialias=true
+
+! taskbar icon set
+URxvt.iconFile: /usr/share/icons/matefaenza/apps/scalable/terminal.svg
+
+! clickable URLs
+URxvt.perl-ext-common: default,matcher,tabbed,clipboard
+URxvt.url-launcher:    firefox
+URxvt.matcher.button:  1
+
+! tab set
+URxvt.tabbed.tab-fg:    15
+URxvt.tabbed.tab-bg:    20
+URxvt.tabbed.tabbar-fg: 15
+URxvt.tabbed.tabbar-bg: 34
+
+! input method set
+URxvt.inputMethod: fcitx
+URxvt.preeditType: OverTheSpot
+
+! window geometry set
+URxvt.geometry: 110x32
+
+!----------------------------------------------------------------------
+
+! color set
+XTerm*dynamicColors:  true
+XTerm*colorBDMode:    true
+XTerm*colorULMode:    true
+XTerm*veryBoldColors: 6
+XTerm*color4:         dodgerBlue
+XTerm*color12:        deepSkyBlue
+
+! scroll set
+XTerm*scrollBar:       true
+XTerm*rightScrollBar:  true
+XTerm*scrollTtyOutput: false
+XTerm*scrollKey:       true
+XTerm*saveLines:       512
+
+! font set
+XTerm*faceName:           Inconsolata:style=Regular:size=16:antialias=true
+XTerm*faceNameDoublesize: WenQuanYi Zen Hei:antialias=true
+XTerm*faceSize:           14
+
+! other set
+XTerm*termName:        xterm-256color
+XTerm*locale:          true
+XTerm*metaSendsEscape: true
+XTerm*eightBitInput:   false
+XTerm*eightBitOutput:  true
+XTerm*backarrowKey:    false
+XTerm*ttyModes:        erase ^?
+XTerm*bellIsUrgent:    true
+XTerm*borderWidth:     0
+
+! PRIMARY and CLIPBOARD
+XTerm*translations: #override <Btn1Up>: select-end(PRIMARY, CLIPBOARD, CUT_BUFFER0)
+
+! window geometry set
+XTerm*geometry: 110x32
