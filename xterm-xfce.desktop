@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Icon=xterm
+Type=X-XFCE-Helper
+Name=xterm with tmux
+X-XFCE-Category=TerminalEmulator
+X-XFCE-Commands=exo-open /home/${USER}/.local/share/applications/xterm.desktop
+X-XFCE-CommandsWithParameter=exo-open /home/${USER}/.local/share/applications/xterm.desktop "%s"
