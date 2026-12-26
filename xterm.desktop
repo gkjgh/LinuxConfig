@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=XTerm
+#GenericName=Terminal
+Comment=standard terminal emulator for the X window system
+Exec=xterm -sl 0 +sb -e bash -c "tmux -q has -t $USER && exec tmux attach -d -t $USER || exec tmux new -s $USER"
+Terminal=false
+Type=Application
+Encoding=UTF-8
+Icon=xterm-color_48x48
+Categories=System;TerminalEmulator;
+Keywords=shell;prompt;command;commandline;cmd;
