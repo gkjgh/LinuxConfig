@@ -1,0 +1,22 @@
+#!/bin/bash
+
+mkdir -p ~/.config/systemd/user
+cat << 'EOF' > ~/.config/systemd/user/sing-box.service
+[Unit]
+Description=sing-box service (unprivileged)
+After=network.target
+
+[Service]
+ExecStart=%h/.local/bin/sing-box run -c %h/.config/sing-box/config.json
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target
+EOF
+
+# Validate config and start the user service
+~/.local/bin/sing-box check -c ~/.config/sing-box/config.json
+systemctl --user daemon-reload
+systemctl --user enable --now sing-box
+systemctl --user status sing-box
