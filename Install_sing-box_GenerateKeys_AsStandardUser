@@ -3,8 +3,11 @@
 mkdir -p ~/.local/bin ~/.config/sing-box
 
 # Fetch the latest Linux amd64 release dynamically from GitHub
-LATEST_URL=$(curl -s https://github.com | grep "browser_download_url.*linux-amd64.tar.gz\"" | cut -d '"' -f 4)
-curl -Lo /tmp/sing-box.tar.gz "${LATEST_URL}"
+# https://gist.github.com/steinwaywhw/a4cd19cda655b8249d908261a62687f8
+API_URL="https://api.github.com/repos/SagerNet/sing-box/releases/latest"
+LATEST_URL=$(curl -s "$API_URL" | grep "browser_download_url.*linux-amd64.tar.gz\"" | cut -d '"' -f 4)
+echo "LATEST_URL=$LATEST_URL"
+curl -Lo /tmp/sing-box.tar.gz "$LATEST_URL"
 tar -xzf /tmp/sing-box.tar.gz -C /tmp
 mv /tmp/sing-box-*/sing-box ~/.local/bin/
 chmod +x ~/.local/bin/sing-box
