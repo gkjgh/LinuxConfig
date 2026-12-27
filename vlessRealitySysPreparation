@@ -1,0 +1,16 @@
+#!/bin/sh
+
+# Install curl and tar from official repositories
+apt update && apt install -y curl tar
+
+# Enable TCP BBR congestion control
+sysCtlFile="77-Enable_TCP_BBR_congestion_control.conf"
+echo "net.core.default_qdisc=fq" | tee -a /etc/sysctl.d/${sysCtlFile}
+echo "net.ipv4.tcp_congestion_control=bbr" | tee -a /etc/sysctl.d/${sysCtlFile}
+sysctl -p
+
+# Open TCP port 443 in your firewall (if using UFW)
+ufw allow 443/tcp
+
+# Allow your standard user's systemd services to run after SSH logout
+loginctl enable-linger 1000
