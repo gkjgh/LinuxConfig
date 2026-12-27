@@ -1,0 +1,8 @@
+#!/bin/bash
+
+~/.local/bin/sing-box generate uuid
+~/.local/bin/sing-box generate reality-keypair
+openssl rand -hex 8
+
+echo "Keep the UUID, PrivateKey, PublicKey, and Short ID handy."
+echo "replace UUID, PrivateKey, PublicKey, Short ID in config.json"
